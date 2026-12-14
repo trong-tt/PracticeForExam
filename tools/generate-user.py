@@ -1,7 +1,81 @@
-import argparse, hashlib, json, re, secrets
+
+import argparse
+import hashlib
+import json
+import re
+import secrets
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('id');p.add_argument('phone');p.add_argument('--disable',action='store_true');a=p.parse_args()
-if not re.fullmatch(r'[A-Za-z0-9_-]{1,50}',a.id) or a.id=='__login__':p.error('Invalid ID')
-phone=re.sub(r'[\s().-]','',a.phone);phone=re.sub(r'^(\+84|84)','0',phone)
-if not re.fullmatch(r'0\d{9}',phone):p.error('Invalid phone')
-f=Path(__file__).resolve().parents[1]/'config/users.json';users=json.loads(f.read_text());code=secrets.token_urlsafe(18);users=[u for u in users if u['id']!=a.id];users.append({'id':a.id,'active':not a.disable,'hash':hashlib.sha256(f'{phone}|{code}'.encode()).hexdigest()});f.write_text(json.dumps(users,indent=2)+'\n');print('ID:',a.id,'\nPhone:',phone,'\nAccess code:',code,'\nSend privately; do not commit these credentials.')
+
+parser = argparse.ArgumentParser()
+
+parser.add_argument("id")
+parser.add_argument("phone")
+parser.add_argument("--code", type=str, default=None)
+parser.add_argument("--disable", action="store_true")
+
+args = parser.parse_args()
+
+# Validate student ID
+if (
+    not re.fullmatch(r"[A-Za-z0-9_-]{1,50}", args.id)
+    or args.id == "__login__"
+):
+    parser.error("Invalid student ID")
+
+# Normalize phone number
+phone = re.sub(r"[\s().-]", "", args.phone)
+phone = re.sub(r"^(\+84|84)", "0", phone)
+
+if not re.fullmatch(r"0\d{9}", phone):
+    parser.error("Invalid phone number")
+
+# Custom or random access code
+code = (
+    args.code.strip()
+    if args.code is not None
+    else secrets.token_urlsafe(18)
+)
+
+if len(code) < 8:
+    parser.error("Access code must contain at least 8 characters")
+
+# Generate hash
+access_hash = hashlib.sha256(
+    f"{phone}|{code}".encode("utf-8")
+).hexdigest()
+
+# Load users
+file_path = (
+    Path(__file__).resolve().parents[1]
+    / "config/users.json"
+)
+
+users = json.loads(
+    file_path.read_text(encoding="utf-8")
+)
+
+# Remove existing account with the same ID
+users = [
+    user for user in users
+    if user["id"] != args.id
+]
+
+# Add or update account
+users.append({
+    "id": args.id,
+    "active": not args.disable,
+    "hash": access_hash
+})
+
+# Save configuration
+file_path.write_text(
+    json.dumps(users, indent=2) + "\n",
+    encoding="utf-8"
+)
+
+print("------------------------------")
+print("Student ID :", args.id)
+print("Phone      :", phone)
+print("Access code:", code)
+print("Active     :", not args.disable)
+print("------------------------------")
