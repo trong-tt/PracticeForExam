@@ -526,7 +526,7 @@ QUESTIONS.push(...[
     ],
     "ex": "Đối chiếu đủ năm hàng phím.",
     "opts": null,
-    "im": null,
+    "im": "itrId9",
     "words": null,
     "manual": true,
     "multi": false
@@ -644,8 +644,7 @@ QUESTIONS.push(...[
     "source": "Tin – Câu 24",
     "q": "Cần người lớn hướng dẫn để tránh bị bắt nạt hay … trên mạng.",
     "a": [
-      "lừa đảo",
-      "lừa gạt"
+      "đe dọa"
     ],
     "ex": "Không tin người lạ hoặc chia sẻ thông tin cá nhân.",
     "opts": null,
@@ -712,17 +711,21 @@ QUESTIONS.push(...[
   {
     "id": "it-28",
     "subject": "it",
-    "t": 2,
+    "t": 1,
     "source": "Tin – Câu 28",
-    "q": "Quan sát cách sắp xếp của An và Minh. Ai sắp xếp dễ tìm hơn?",
+    "q": "Chọn nhận xét đúng về cách sắp xếp của An và Minh.",
     "a": [
-      "Cách sắp xếp có quy tắc"
+      "Cả hai cách sắp xếp đều được."
     ],
-    "ex": "Đề không có đáp án; phụ huynh đối chiếu hình và quy tắc.",
-    "opts": null,
-    "im": "itrId9",
+    "ex": "Cả hai cách đều có thể giúp tìm đồ vật nếu sắp xếp theo quy tắc.",
+    "opts": [
+      "An sắp xếp dễ tìm hơn.",
+      "Minh sắp xếp dễ tìm hơn.",
+      "Cả hai cách sắp xếp đều được."
+    ],
+    "im": null,
     "words": null,
-    "manual": true,
+    "manual": false,
     "multi": false
   },
   {
